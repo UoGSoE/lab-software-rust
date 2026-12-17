@@ -16,7 +16,6 @@ import {
 import {
     ArrowDownTrayIcon,
     ArrowUturnLeftIcon,
-    ChevronDownIcon,
     ClockIcon,
     EllipsisHorizontalIcon,
     PencilSquareIcon,
@@ -103,8 +102,12 @@ export default function Index({
                             {academicSessions.length > 0 ? (
                                 <Dropdown className="pl-2" title="Change academic session">
                                     <Dropdown.Trigger>
-                                        <Button size="sm" variant="ghost" iconTrailing={ClockIcon} className="-ml-2">
-                                        </Button>
+                                        <Button
+                                            size="sm"
+                                            variant="ghost"
+                                            iconTrailing={ClockIcon}
+                                            className="-ml-2"
+                                        ></Button>
                                     </Dropdown.Trigger>
                                     <Dropdown.Menu>
                                         {academicSessions.map((choice) => (
@@ -131,8 +134,7 @@ export default function Index({
                                 variant="ghost"
                                 onClick={() => (window.location.href = '/exports/software')}
                                 title="Export to excel"
-                            >
-                            </Button>
+                            ></Button>
                         )}
                         {canEdit && (
                             <Button
@@ -141,7 +143,7 @@ export default function Index({
                                 onClick={() => openSoftwareModal({ courseCode: '', lab: null })}
                                 title="Request new software"
                             >
-                              Request new software
+                                Request new software
                             </Button>
                         )}
                     </div>
