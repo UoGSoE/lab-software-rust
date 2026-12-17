@@ -47,7 +47,7 @@ pub struct CourseFactory;
 impl CourseFactory {
     fn definition(fake: &mut Faker) -> impl IntoCreate<Course> {
         let prefix = fake.pick(&["ENG", "PHAS", "MATH", "CHEM", "GES", "COMP"]);
-        let number: u32 = fake.number(1000..=9999);
+        let number: u32 = fake.unique().number(1000..=9999);
 
         create!(Course {
             title: fake.sentence(),
