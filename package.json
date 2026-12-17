@@ -15,7 +15,7 @@
     },
     "dependencies": {
         "@fluxui-dev/react": "^0.0.1-beta",
-        "@inertiajs/react": "^3.8.0",
+        "@inertiajs/react": "^3.11.0",
         "@inertiajs/vite": "^3.8.0",
         "@tailwindcss/vite": "^4.3.3",
         "@types/react": "^19.3.0",
