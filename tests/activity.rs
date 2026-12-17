@@ -103,7 +103,7 @@ async fn academics_everyday_changes_are_not_logged(app: Application) -> laravel:
 
 #[laravel::test]
 async fn admins_can_search_and_filter_the_activity_log(app: Application) -> laravel::Result<()> {
-    let admin = create!(User::factory() { surname: "Bloggs", forenames: "Jo", is_admin: true }).await?;
+    let admin = create!(User::factory() { surname: "User", forenames: "Admin", is_admin: true }).await?;
     let other = User::factory().admin().create().await?;
     SomethingNoteworthyHappened::by(&admin, "Added Matlab to the college-wide software.")
         .dispatch()
@@ -122,7 +122,7 @@ async fn admins_can_search_and_filter_the_activity_log(app: Application) -> lara
         .component("Activity/Index")
         .has_count("logs.data", 3)
         .equals("logs.data.0.message", "Started 2028-2029.")
-        .equals("logs.data.0.who", "Jo Bloggs")
+        .equals("logs.data.0.who", "Admin User")
         .has_count("people", 2);
 
     app.get("/activity?search=matlab")

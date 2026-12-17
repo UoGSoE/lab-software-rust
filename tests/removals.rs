@@ -31,7 +31,7 @@ async fn software_on(
 #[laravel::test]
 async fn admins_see_each_marked_package_and_who_still_uses_it(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
-    let academic = create!(User::factory() { forenames: "Jo", surname: "Bloggs" }).await?;
+    let academic = create!(User::factory() { forenames: "Academic", surname: "User" }).await?;
     let current = AcademicSession::factory().current().create().await?;
     let previous = AcademicSession::factory().create().await?;
     software_on(&current, Some("ENG1001"), "SolidWorks", Some(&academic)).await?;
@@ -52,7 +52,7 @@ async fn admins_see_each_marked_package_and_who_still_uses_it(app: Application) 
         .has_count("packages.0.stillUsedBy", 0)
         .equals("packages.1.name", "SolidWorks")
         .equals("packages.1.marked.0.place", "ENG1001")
-        .equals("packages.1.marked.0.removedBy", "Jo Bloggs")
+        .equals("packages.1.marked.0.removedBy", "Academic User")
         .equals("packages.1.stillUsedBy", json!(["College-wide", "ENG2002"]));
 
     Ok(())

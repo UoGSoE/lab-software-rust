@@ -9,8 +9,8 @@ use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn admins_see_everyone_with_this_years_sign_offs(app: Application) -> laravel::Result<()> {
-    let admin = create!(User::factory() { surname: "Aardvark", forenames: "Ann", is_admin: true }).await?;
-    let academic = create!(User::factory() { surname: "Bloggs", forenames: "Jo" }).await?;
+    let admin = create!(User::factory() { surname: "Admin", forenames: "Test", is_admin: true }).await?;
+    let academic = create!(User::factory() { surname: "User", forenames: "Academic" }).await?;
     let current = AcademicSession::factory().current().create().await?;
     let previous = AcademicSession::factory().create().await?;
     let this_year = create!(Course::factory() { code: "ENG1001", academic_session: &current }).await?;
@@ -25,7 +25,7 @@ async fn admins_see_everyone_with_this_years_sign_offs(app: Application) -> lara
         .component("Users/Index")
         .has_count("users.data", 2)
         .equals("users.data.0.isYou", true)
-        .equals("users.data.1.name", "Jo Bloggs")
+        .equals("users.data.1.name", "Academic User")
         .equals("users.data.1.signedOff", json!(["ENG1001"]));
 
     Ok(())
@@ -33,9 +33,9 @@ async fn admins_see_everyone_with_this_years_sign_offs(app: Application) -> lara
 
 #[laravel::test]
 async fn users_can_be_searched_and_filtered(app: Application) -> laravel::Result<()> {
-    let admin = create!(User::factory() { surname: "Aardvark", is_admin: true }).await?;
+    let admin = create!(User::factory() { surname: "Admin", is_admin: true }).await?;
     let signed = create!(User::factory() { surname: "Signer", email: "signed-user@example.ac.uk" }).await?;
-    create!(User::factory() { surname: "Smith" }).await?;
+    create!(User::factory() { surname: "Unsigned" }).await?;
     let current = AcademicSession::factory().current().create().await?;
     create!(Course::factory() { academic_session: &current })
         .await?
@@ -70,7 +70,7 @@ async fn users_can_be_searched_and_filtered(app: Application) -> laravel::Result
 #[laravel::test]
 async fn admins_can_make_and_unmake_other_admins(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
-    let academic = create!(User::factory() { surname: "Bloggs", forenames: "Jo" }).await?;
+    let academic = create!(User::factory() { surname: "User", forenames: "Academic" }).await?;
     let events = event::fake();
 
     app.post(route!(users::toggle_admin, &academic)?)
@@ -92,7 +92,7 @@ async fn admins_can_make_and_unmake_other_admins(app: Application) -> laravel::R
         .collect();
     assert_eq!(
         messages,
-        ["Made Jo Bloggs an admin.", "Removed Jo Bloggs's admin rights."]
+        ["Made Academic User an admin.", "Removed Academic User's admin rights."]
     );
 
     Ok(())
