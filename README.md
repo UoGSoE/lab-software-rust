@@ -35,7 +35,7 @@ npm ci
 laravel migrate:fresh --seed
 ```
 
-`SSO_ENABLED` defaults to `true`, so for local password logins add `SSO_ENABLED=false` to your `.env`. The seeder makes two users, both with the password `secret`: `admin2x` (an admin) and `testuser2x` (staff), plus fake schools, courses and software in one academic year with requests open.
+`SSO_ENABLED` defaults to `true`, so for local password logins add `SSO_ENABLED=false` to your `.env`. The seeder makes two users, both with the password `secret` (or `SEED_PASSWORD` if set): `admin2x` (an admin) and `testuser2x` (staff), plus fake schools, courses and software in one academic year with requests open.
 
 ## Running the app
 

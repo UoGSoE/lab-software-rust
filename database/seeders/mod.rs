@@ -2,6 +2,7 @@ use laravel::db::seeder;
 use laravel::model::create;
 use laravel::prelude::ToSpan;
 
+use crate::config::seeding::Seeding;
 use crate::models::{AcademicSession, Course, School, Setting, Software, User};
 
 #[seeder(default, without_events)]
@@ -16,10 +17,12 @@ pub async fn database() -> laravel::Result<()> {
     })
     .await?;
 
+    let password = laravel::config().section::<Seeding>().password.clone();
+
     create!(User::factory() {
         username: "admin2x",
         email: "admin2x@example.com",
-        password: "secret",
+        password: password.as_str(),
         is_admin: true,
     })
     .await?;
@@ -27,7 +30,7 @@ pub async fn database() -> laravel::Result<()> {
     create!(User::factory() {
         username: "testuser2x",
         email: "testuser2x@example.com",
-        password: "secret",
+        password: password.as_str(),
     })
     .await?;
 
