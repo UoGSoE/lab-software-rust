@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fluxui-dev/react/flux.css';
 
 @source '../js';
 
@@ -12,3 +13,5 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 }
+
+@custom-variant dark (&:where(.dark, .dark *));

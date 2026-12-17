@@ -1,0 +1,15 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>Lab Software System closing soon</h1>
+
+    <p>
+        The system is closing on {{ closing_date }}. Please, if you have not already done so, log in to the
+        system to indicate the software you will be using for teaching this year.
+    </p>
+
+    {{ mail.button("Log in to the system", app_url) }}
+
+    <p>Thanks,<br>The Lab Software Team</p>
+{% endblock %}

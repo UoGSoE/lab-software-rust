@@ -1,1 +1,16 @@
-pub mod welcome;
+pub mod academic_sessions;
+pub mod activity;
+pub mod college_wide;
+pub mod course_sign_offs;
+pub mod courses;
+pub mod exports;
+pub mod last_years_sign_offs;
+pub mod login;
+pub mod logout;
+pub mod removals;
+pub mod schools;
+pub mod settings;
+pub mod software;
+pub mod software_removals;
+pub mod sso;
+pub mod users;

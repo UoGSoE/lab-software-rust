@@ -4,8 +4,13 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("users", |table| {
             table.id();
-            table.string("name");
+            table.string("username").unique();
+            table.string("surname");
+            table.string("forenames");
             table.string("email").unique();
+            table.boolean("is_admin").default(false);
+            table.boolean("is_staff").default(false);
+            table.string("school").nullable();
             table.timestamp("email_verified_at").nullable();
             table.string("password");
             table.remember_token();

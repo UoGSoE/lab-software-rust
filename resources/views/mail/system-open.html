@@ -1,0 +1,44 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>Lab Software System Open</h1>
+
+    {% if sign_off_url %}
+        <h2>Your courses from last year</h2>
+
+        {% for course in courses %}
+            <p><strong>{{ course.code }}</strong></p>
+            {% if course.software %}
+                <ul>
+                    {% for software in course.software %}
+                        <li>{{ software }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No special software</p>
+            {% endif %}
+        {% endfor %}
+
+        <p>
+            If the above is going to be the same for the next academic year, please just click the button
+            below to short-circuit the process.
+        </p>
+
+        {{ mail.button("Looks good to me", sign_off_url) }}
+
+        <p>
+            Otherwise, please log into the Lab Software System to indicate the software you will be using for
+            teaching this year.
+        </p>
+    {% else %}
+        <p>
+            Please log into the Lab Software System to indicate the software you will be using for teaching
+            this year.
+        </p>
+    {% endif %}
+
+    {{ mail.button("Lab Software System", app_url, color="secondary") }}
+
+    <p>Thanks,<br>The Lab Software Team</p>
+{% endblock %}
