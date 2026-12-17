@@ -34,7 +34,7 @@ async fn admins_see_everyone_with_this_years_sign_offs(app: Application) -> lara
 #[laravel::test]
 async fn users_can_be_searched_and_filtered(app: Application) -> laravel::Result<()> {
     let admin = create!(User::factory() { surname: "Aardvark", is_admin: true }).await?;
-    let signed = create!(User::factory() { surname: "Bloggs", email: "jo.bloggs@example.ac.uk" }).await?;
+    let signed = create!(User::factory() { surname: "Signer", email: "signed-user@example.ac.uk" }).await?;
     create!(User::factory() { surname: "Smith" }).await?;
     let current = AcademicSession::factory().current().create().await?;
     create!(Course::factory() { academic_session: &current })
@@ -42,12 +42,12 @@ async fn users_can_be_searched_and_filtered(app: Application) -> laravel::Result
         .sign_off(&signed)
         .await?;
 
-    app.get("/users?search=BLOGGS")
+    app.get("/users?search=SIGNER")
         .acting_as(&admin)
         .await
         .assert_inertia()
         .has_count("users.data", 1);
-    app.get("/users?search=jo.bloggs@")
+    app.get("/users?search=signed-user@")
         .acting_as(&admin)
         .await
         .assert_inertia()
