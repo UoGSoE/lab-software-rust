@@ -11,7 +11,7 @@ name = "app"
 
 [dependencies]
 calamine = "0.40"
-laravel-rust = { version = "0.3", features = ["database-postgres", "redis", "sqs"] }
+laravel-rust = { version = "0.3", features = ["database-mysql", "redis", "sqs"] }
 mimalloc = "0.1"
 rust_xlsxwriter = "0.105"
 serde = { version = "1", features = ["derive"] }

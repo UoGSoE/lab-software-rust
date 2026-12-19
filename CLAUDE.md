@@ -16,6 +16,6 @@ A port of the PHP Laravel lab-software app; see README.md for what it does and h
 
 ## Local development
 
-- Postgres runs in Docker (`docker compose up -d`). Local password login needs `SSO_ENABLED=false`; logins `admin2x` and `testuser2x`, password `secret` (or `SEED_PASSWORD` if set).
-- Nothing is deployed yet, so migrations may be edited in place followed by `laravel migrate:fresh --seed`. Stop doing that once there is a production database.
+- MariaDB runs in Docker (`docker compose up -d`). Local password login needs `SSO_ENABLED=false`; logins `admin2x` and `testuser2x`, password `secret` (or `SEED_PASSWORD` if set).
+- Nothing is deployed yet, so migrations may be edited in place followed by `laravel migrate:fresh --seeder=test_data`. Stop doing that once there is a production database.
 - Work in progress is tracked with `ait` (e.g. the Excel exports epic, `ait list --tree`).

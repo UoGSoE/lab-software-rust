@@ -17,15 +17,15 @@ jobs:
         name: Rust
         runs-on: ubuntu-latest
         services:
-            postgres:
-                image: postgres:18-alpine
+            mariadb:
+                image: mariadb:10.11
                 env:
-                    POSTGRES_PASSWORD: password
-                    POSTGRES_DB: laravel
+                    MARIADB_ROOT_PASSWORD: password
+                    MARIADB_DATABASE: laravel
                 ports:
-                    - 5432:5432
+                    - 3306:3306
                 options: >-
-                    --health-cmd "pg_isready -U postgres"
+                    --health-cmd "healthcheck.sh --connect --innodb_initialized"
                     --health-interval 5s
                     --health-timeout 5s
                     --health-retries 10
@@ -34,7 +34,7 @@ jobs:
             CARGO_INCREMENTAL: 0
             # Override .cargo/config.toml's shared local build-dir for rust-cache...
             CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
-            DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/laravel
+            DATABASE_URL: mariadb://root:password@127.0.0.1:3306/laravel
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

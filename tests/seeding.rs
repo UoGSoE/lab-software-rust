@@ -14,7 +14,7 @@ fn local_login_with_seed_password() -> Application {
 
 #[laravel::test(app = local_login)]
 async fn the_seeded_logins_use_secret_by_default(app: Application) -> laravel::Result<()> {
-    app.seed(seeders::database).await;
+    app.seed(seeders::test_data).await;
 
     app.post("/login")
         .form([("username", "admin2x"), ("password", "secret")])
@@ -26,7 +26,7 @@ async fn the_seeded_logins_use_secret_by_default(app: Application) -> laravel::R
 
 #[laravel::test(app = local_login_with_seed_password)]
 async fn the_seeded_logins_use_seed_password_when_it_is_set(app: Application) -> laravel::Result<()> {
-    app.seed(seeders::database).await;
+    app.seed(seeders::test_data).await;
 
     app.post("/login")
         .form([("username", "testuser2x"), ("password", "secret")])

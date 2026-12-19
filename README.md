@@ -2,7 +2,7 @@
 
 Staff at each school say which software their courses need on the lab computers each academic year, and sign their courses off. Admins (the IT team) then reconcile the requests and removals before the lab images are built.
 
-This is a port of the PHP Laravel lab-software app to [Laravel for Rust](https://laravel.com/rust/docs), with Inertia, React and Flux for React on the frontend and Postgres for the database. It started as a learning exercise in December 2026 and covers everything the PHP app did except the Help page, which was template text.
+This is a port of the PHP Laravel lab-software app to [Laravel for Rust](https://laravel.com/rust/docs), with Inertia, React and Flux for React on the frontend and MariaDB for the database. It started as a learning exercise in December 2026 and covers everything the PHP app did except the Help page, which was template text.
 
 ## Features
 
@@ -21,7 +21,7 @@ Staff always see the current year. Admins can look at past years, which are read
 ## Requirements
 
 - Rust (stable) and the [Laravel for Rust installer](https://laravel.com/rust/docs/installation)
-- Docker, for Postgres
+- Docker, for MariaDB
 - Node.js and npm 11.10 or later (for the supply-chain settings in `.npmrc`)
 - [cargo-audit](https://crates.io/crates/cargo-audit), to check dependencies
 
@@ -32,10 +32,10 @@ cp .env.example .env
 laravel key:generate
 docker compose up -d
 npm ci
-laravel migrate:fresh --seed
+laravel migrate:fresh --seeder=test_data
 ```
 
-`SSO_ENABLED` defaults to `true`, so for local password logins add `SSO_ENABLED=false` to your `.env`. The seeder makes two users, both with the password `secret` (or `SEED_PASSWORD` if set): `admin2x` (an admin) and `testuser2x` (staff), plus fake schools, courses and software in one academic year with requests open.
+`SSO_ENABLED` defaults to `true`, so for local password logins add `SSO_ENABLED=false` to your `.env`. The `test_data` seeder makes two users, both with the password `secret` (or `SEED_PASSWORD` if set): `admin2x` (an admin) and `testuser2x` (staff), plus fake schools, courses and software in one academic year with requests open.
 
 ## Running the app
 
@@ -68,7 +68,7 @@ npm run types:check
 npm run check
 ```
 
-The tests need the Postgres container running.
+The tests need the MariaDB container running.
 
 ## Environment
 

@@ -1,18 +1,18 @@
 services:
     database:
-        image: postgres:18
+        image: mariadb:10.11
         environment:
-            POSTGRES_DB: laravel
-            POSTGRES_HOST_AUTH_METHOD: trust
+            MARIADB_DATABASE: laravel
+            MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
         ports:
-            - '127.0.0.1:5432:5432'
+            - '127.0.0.1:3306:3306'
         volumes:
-            - database:/var/lib/postgresql
+            - mariadb:/var/lib/mysql
         healthcheck:
-            test: ['CMD', 'pg_isready', '-U', 'postgres', '-d', 'laravel']
+            test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
             interval: 2s
             timeout: 5s
             retries: 15
 
 volumes:
-    database:
+    mariadb:
