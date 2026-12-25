@@ -1,1 +1,7 @@
 include = [{ path = "config.local.toml", optional = true }]
+
+# Ignore crate releases published less than a day ago. A poisoned release is
+# usually found and pulled within hours. Needs Rust 1.100 or later; older
+# versions ignore it. Crates already in Cargo.lock are unaffected.
+[registry]
+global-min-publish-age = "1 day"
